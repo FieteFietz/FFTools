@@ -113,12 +113,13 @@ public class TransportManager implements OverlordInfo,OverlordRun{
 		}
 		
 		Region r = u.getUnit().getRegion();
-		if (this.depots.containsKey(r)){
-			outText.addOutLine("!!! In " + r.getName() + " ist mehr als ein Depot!",true);
-			ScriptUnit uDa = this.depots.get(r);
-			outText.addOutLine(uDa.toString() + " wird ersetzt durch " + u.toString(),true);
+		if (!r.getRegionType().getName().equalsIgnoreCase("Ozean")) {
+			if (this.depots.containsKey(r)){
+				outText.addOutLine("!!! In " + r.getName() + " ist mehr als ein Depot!",true);
+				ScriptUnit uDa = this.depots.get(r);
+				outText.addOutLine(uDa.toString() + " wird ersetzt durch " + u.toString(),true);
+			}
 		}
-		
 		this.depots.put(r,u);
 	}
 	

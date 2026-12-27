@@ -324,7 +324,11 @@ public class FFToolsUnits {
 			Item rdfItem = su.getModifiedItem(rdfType);
 			if (rdfItem!=null) {
 				AnzahlRdfF = rdfItem.getAmount();
+			} else {
+				su.addComment("keinerlei Items des RdfF-Types bei der Unit");
 			}
+		} else {
+			// su.addComment("!!! RdfF-Type not found !!!");
 		}
 		
 		if (AnzahlRdfF>su.getUnit().getModifiedPersons()) {
@@ -353,6 +357,7 @@ public class FFToolsUnits {
 		Po = Math.max(0, Po - (PR + PE));
 		
 		// lass uns Reden:
+		su.addComment("effPers: festgestellte RdfF: " + AnzahlRdfF + ", festgestellte Effekte: " + actEffekte);
 		su.addComment("effPers: RdfF und Trank: " + PRE + " (x11), nur RdfF: " + PR + " (x10), nur Trank: " + PE + " (x2), normale: " + Po);
 		
 		// finale Berechnung:

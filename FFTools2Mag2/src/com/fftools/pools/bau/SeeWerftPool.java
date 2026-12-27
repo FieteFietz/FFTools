@@ -92,13 +92,19 @@ private ArrayList<Ship2Repair> SchiffListe = new ArrayList<Ship2Repair>();
 						if (!workList.contains(w) && RepairPunkte>0 && w.getBauPunkteMitHolz(s.s.getShipType())>0){
 							// outText.addOutLine("Werft: beauftrage Werft " + w.scriptUnit.toString(), true);
 							// ok..bauen lassen
-							oldRepairPunkte = RepairPunkte;
 							int BauPunkteMitHolz = w.getBauPunkteMitHolz(s.s.getShipType());
-							RepairPunkte = RepairPunkte - BauPunkteMitHolz;
-							w.addOrder("machen schiff " + s.s.getID() + "; Werft-Script: verbaue " + BauPunkteMitHolz + ", verbleibend " + RepairPunkte,true);
+							w.addComment("ich könnte an " + s.s.getID() + " "+ BauPunkteMitHolz + " reparieren/bauen.");
+							if (BauPunkteMitHolz>RepairPunkte) {
+								// wir benötigen gar nicht alle BauPunkteMitHolz
+								BauPunkteMitHolz = RepairPunkte;
+								w.addComment("ich reduziere auf " + BauPunkteMitHolz + " um vollständig zu reparieren/bauen.");
+							}
+							oldRepairPunkte = RepairPunkte;
+							RepairPunkte -= BauPunkteMitHolz;
+							w.addOrder("machen schiff " + s.s.getID() + "; Werft-Script: verbaue " + BauPunkteMitHolz + ", verbleibend als Schaden " + RepairPunkte,true);
 							workList.add(w);
 							if (su!=null){
-								su.addComment("An Schiff wird diese Runde gebaut: " + w.getBauPunkteMitHolz(s.s.getShipType()) + " von " + w.scriptUnit.toString() + "[" + oldRepairPunkte + "->" + RepairPunkte + "]");
+								su.addComment("An Schiff wird diese Runde gebaut: " + BauPunkteMitHolz + " von " + w.scriptUnit.toString() + "[Schaden: " + oldRepairPunkte + "->" + RepairPunkte + "]");
 							}
 							ActiveWerftList.remove(w);
 							

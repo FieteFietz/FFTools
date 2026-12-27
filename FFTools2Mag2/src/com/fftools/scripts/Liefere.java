@@ -97,22 +97,20 @@ public class Liefere extends Script{
 			itemTypes.add(this.itemType);
 		}
 		if (this.itemType==null && !isCat){
-			this.addComment("Liefere: Ware nicht erkannt.");
+			this.doNotConfirmOrders("Liefere: Ware nicht erkannt.");
 			outText.addOutLine("!!!Liefere: Ware nicht erkannt. " + this.unitDesc());
 			return;
 		}
 		
-		
-		
 		this.menge = OP.getOptionInt("Menge", -1);
 		if (this.menge<1){
-			this.addComment("Liefere: Summe nicht erkannt.");
+			this.doNotConfirmOrders("Liefere: Summe nicht erkannt.");
 			outText.addOutLine("!!!Liefere: Summe nicht erkannt. " + this.unitDesc());
 			return;
 		}
 		this.ziel = OP.getOptionString("Ziel");
 		if (ziel.length()<2){
-			this.addComment("Liefere: Ziel nicht angegeben.");
+			this.doNotConfirmOrders("Liefere: Ziel nicht angegeben.");
 			outText.addOutLine("!!!Liefere: Ziel nicht angegeben. " + this.unitDesc());
 			return;
 		}

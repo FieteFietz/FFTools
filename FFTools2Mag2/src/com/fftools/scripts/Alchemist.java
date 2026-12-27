@@ -194,6 +194,7 @@ public class Alchemist extends MatPoolScript{
 	/**
 	 * versucht, zubehör zu organisieren (Schaffenstrunk, Gehirnschmalz, Ring der Flinken Finger)
 	 * 20200218: nur, wenn mache true ist
+	 * 20261227: offensichtlich kein RdfF mehr - hat keine Auswirkungen
 	 *
 	 */
 	private void getZubehoer(){
@@ -243,17 +244,20 @@ public class Alchemist extends MatPoolScript{
 		
 		// Schaffenstrunk?
 		// wenn machen, erlaube Benutzung
+		// wir gehen immer vin Einzelpersonen bei Alchemisten aus
 		if (this.nutzeSchaffenstrunk && FFToolsGameData.hasSchaffenstrunkEffekt(this.scriptUnit,this.machen)){
 			erg = erg * 2;
 			scriptUnit.addComment("Trankeffekt berücksichtigt");
 		}
 		
 		// RdF ?
+		// 20261227: RdfF wirkt nur bei Handwerkern, nicht bei Alchemisten
+		/*
 		if (FFToolsGameData.hasRdfFEffekt(this.scriptUnit)){
 			erg = erg * 2;
 			scriptUnit.addComment("RdfF berücksichtigt");
 		}
-
+		*/
 		return erg;
 	}
 	

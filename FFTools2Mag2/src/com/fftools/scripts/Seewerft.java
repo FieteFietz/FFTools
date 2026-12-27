@@ -68,10 +68,6 @@ public class Seewerft extends MatPoolScript{
 			return;
 		}
 		
-		int Peff = 0; // effektive Personenanzahl
-		Peff = FFToolsUnits.getPersonenEffektiv(this.scriptUnit);
-		this.BauPunkte = this.TalentLevel * Peff ;
-		
 		int setMaxHolz = OP.getOptionInt("maxHolz", 0);
 		if (setMaxHolz>0 && setMaxHolz<300000) {
 			this.maxHolz = setMaxHolz;
@@ -113,6 +109,10 @@ public class Seewerft extends MatPoolScript{
 		if (this.MPR==null) {
 			return;
 		}
+		
+		int Peff = 0; // effektive Personenanzahl
+		Peff = FFToolsUnits.getPersonenEffektiv(this.scriptUnit);
+		this.BauPunkte = this.TalentLevel * Peff ;
 		
 		int Holz_verfügbar = 0;
 		Holz_verfügbar = this.MPR.getBearbeitet();
